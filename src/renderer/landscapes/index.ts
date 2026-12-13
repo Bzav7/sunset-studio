@@ -1,13 +1,23 @@
 import type { HorizonType, SunsetPalette } from '../../types/sunset';
+import { drawCanyonHorizon } from './canyon';
+import { drawCastleHorizon } from './castle';
 import { drawCityHorizon } from './city';
 import { drawDesertHorizon } from './desert';
+import { drawFjordHorizon } from './fjord';
 import { drawForestHorizon } from './forest';
 import { drawIslandsHorizon } from './islands';
 import { drawLighthouseHorizon } from './lighthouse';
 import { drawMeadowHorizon } from './meadow';
 import { drawMountainHorizon } from './mountains';
+import { drawObservatoryHorizon } from './observatory';
 import { drawOceanHorizon } from './ocean';
+import { drawPierHorizon } from './pier';
+import { drawRuinsHorizon } from './ruins';
+import { drawSavannaHorizon } from './savanna';
+import { drawShrineHorizon } from './shrine';
+import { drawViaductHorizon } from './viaduct';
 import { drawVillageHorizon } from './village';
+import { drawVolcanoHorizon } from './volcano';
 import { drawWindmillsHorizon } from './windmills';
 
 export interface LandscapeRenderParams {
@@ -54,6 +64,8 @@ export function drawHorizonLandscape(
         height,
         horizonY,
         sunX,
+        sunY,
+        sunR,
         palette,
         rng,
         timeSeconds,
@@ -172,5 +184,151 @@ export function drawHorizonLandscape(
         snowAccumulation
       );
       break;
+    case 'shrine':
+      drawShrineHorizon(
+        ctx,
+        width,
+        height,
+        horizonY,
+        sunX,
+        sunY,
+        sunR,
+        palette,
+        rng,
+        timeSeconds,
+        snowAccumulation
+      );
+      break;
+    case 'canyon':
+      drawCanyonHorizon(
+        ctx,
+        width,
+        height,
+        horizonY,
+        sunX,
+        palette,
+        rng,
+        timeSeconds,
+        snowAccumulation
+      );
+      break;
+    case 'fjord':
+      drawFjordHorizon(
+        ctx,
+        width,
+        height,
+        horizonY,
+        sunX,
+        sunY,
+        sunR,
+        palette,
+        rng,
+        timeSeconds,
+        snowAccumulation
+      );
+      break;
+    case 'savanna':
+      drawSavannaHorizon(
+        ctx,
+        width,
+        height,
+        horizonY,
+        sunX,
+        palette,
+        rng,
+        timeSeconds,
+        snowAccumulation
+      );
+      break;
+    case 'pier':
+      drawPierHorizon(
+        ctx,
+        width,
+        height,
+        horizonY,
+        sunX,
+        sunY,
+        sunR,
+        palette,
+        rng,
+        timeSeconds,
+        snowAccumulation
+      );
+      break;
+    case 'viaduct':
+      drawViaductHorizon(
+        ctx,
+        width,
+        height,
+        horizonY,
+        sunX,
+        sunY,
+        sunR,
+        palette,
+        rng,
+        timeSeconds,
+        snowAccumulation
+      );
+      break;
+    case 'observatory':
+      drawObservatoryHorizon(
+        ctx,
+        width,
+        height,
+        horizonY,
+        sunX,
+        palette,
+        rng,
+        timeSeconds,
+        snowAccumulation
+      );
+      break;
+    case 'volcano':
+      drawVolcanoHorizon(
+        ctx,
+        width,
+        height,
+        horizonY,
+        sunX,
+        sunY,
+        sunR,
+        palette,
+        rng,
+        timeSeconds,
+        snowAccumulation
+      );
+      break;
+    case 'castle':
+      drawCastleHorizon(
+        ctx,
+        width,
+        height,
+        horizonY,
+        sunX,
+        sunY,
+        sunR,
+        palette,
+        rng,
+        timeSeconds,
+        snowAccumulation
+      );
+      break;
+    case 'ruins':
+      drawRuinsHorizon(
+        ctx,
+        width,
+        height,
+        horizonY,
+        sunX,
+        palette,
+        rng,
+        timeSeconds,
+        snowAccumulation
+      );
+      break;
+    default: {
+      const _exhaustive: never = horizonType;
+      return _exhaustive;
+    }
   }
 }

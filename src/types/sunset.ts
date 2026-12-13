@@ -8,7 +8,17 @@ export type HorizonType =
   | 'windmills'
   | 'lighthouse'
   | 'meadow'
-  | 'village';
+  | 'village'
+  | 'shrine'
+  | 'canyon'
+  | 'fjord'
+  | 'savanna'
+  | 'pier'
+  | 'viaduct'
+  | 'observatory'
+  | 'volcano'
+  | 'castle'
+  | 'ruins';
 
 export type MoodPreset =
   | 'random'

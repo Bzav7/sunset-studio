@@ -7,6 +7,23 @@ import type {
   SunsetPalette,
 } from '../types/sunset';
 import { hexToRgba } from '../utils/color';
+import {
+  CASTLE_LAYOUT,
+  FJORD_LAYOUT,
+  isFeatureOnLeft,
+  PIER_LAYOUT,
+  VIADUCT_LAYOUT,
+  VOLCANO_LAYOUT,
+} from './landscapes/layout';
+
+const DRY_HORIZONS: ReadonlySet<HorizonType> = new Set<HorizonType>([
+  'desert',
+  'forest',
+  'canyon',
+  'savanna',
+  'observatory',
+  'ruins',
+]);
 
 export function drawSunsetRain(
   ctx: CanvasRenderingContext2D,
@@ -62,12 +79,13 @@ export function drawSunsetRain(
   }
 
   // Landscape-aware surface splash ripples:
-  // - desert & forest: no ripples
+  // - dry scenes (desert, forest, canyon, savanna, observatory, ruins): no ripples
   // - mountains: only on the foreground alpine lake (never on mountain slopes)
-  // - city & windmills: only in the harbor/canal water
-  // - lighthouse & islands: only in the ocean/beach water (excluding headland cliff / island promontory)
+  // - city & windmills & castle: only in the harbor/canal/lake water (castle excludes rocky bluff)
+  // - volcano & viaduct: only on the caldera bay / gorge river
+  // - lighthouse, islands, fjord, pier: only on water (excluding cliffs, promontories, pier deck)
   // - meadow & village: only in the dark foreground zone close to viewer
-  const hasRipples = horizonType !== 'desert' && horizonType !== 'forest';
+  const hasRipples = !DRY_HORIZONS.has(horizonType);
   if (hasRipples) {
     let rippleMinY = horizonY + 14;
     let rippleMaxY = height - 8;
@@ -79,6 +97,15 @@ export function drawSunsetRain(
     } else if (horizonType === 'city' || horizonType === 'windmills') {
       // Harbor / canal water starts at 34% down from horizonY
       rippleMinY = horizonY + (height - horizonY) * 0.34 + 6;
+      rippleMaxY = height - 6;
+    } else if (horizonType === 'castle') {
+      rippleMinY = horizonY + (height - horizonY) * CASTLE_LAYOUT.waterRatio + 6;
+      rippleMaxY = height - 6;
+    } else if (horizonType === 'volcano') {
+      rippleMinY = horizonY + (height - horizonY) * VOLCANO_LAYOUT.waterRatio + 6;
+      rippleMaxY = height - 6;
+    } else if (horizonType === 'viaduct') {
+      rippleMinY = horizonY + (height - horizonY) * VIADUCT_LAYOUT.riverRatio + 4;
       rippleMaxY = height - 6;
     } else if (horizonType === 'meadow') {
       // Dark foreground meadow hill starts around offsetY +52 + amp
@@ -115,6 +142,40 @@ export function drawSunsetRain(
             if ((onLeft && rx < landW + 10) || (!onLeft && rx > width - landW - 10)) {
               continue;
             }
+          }
+        }
+
+        // Exclude sheer framing fjord cliff walls in 'fjord'
+        if (horizonType === 'fjord') {
+          const onLeft = isFeatureOnLeft(sunX, width);
+          const leftCliffW =
+            width *
+            (onLeft ? FJORD_LAYOUT.tallCliffWidthRatio : FJORD_LAYOUT.shortCliffWidthRatio);
+          const rightCliffW =
+            width *
+            (onLeft ? FJORD_LAYOUT.shortCliffWidthRatio : FJORD_LAYOUT.tallCliffWidthRatio);
+          if (rx < leftCliffW + 8 || rx > width - rightCliffW - 8) {
+            continue;
+          }
+        }
+
+        // Exclude solid wooden pier deck strip in 'pier' so ripples stay on ocean/surf
+        if (horizonType === 'pier') {
+          const onLeft = isFeatureOnLeft(sunX, width);
+          const pierLen = width * PIER_LAYOUT.lengthRatio;
+          const deckY = horizonY + (height - horizonY) * PIER_LAYOUT.deckRatio;
+          const inPierX = onLeft ? rx < pierLen + 6 : rx > width - pierLen - 6;
+          if (inPierX && ry > deckY - 12 && ry < deckY + 12) {
+            continue;
+          }
+        }
+
+        // Exclude rocky castle bluff in 'castle' so ripples stay on lake water
+        if (horizonType === 'castle') {
+          const onLeft = isFeatureOnLeft(sunX, width);
+          const bluffW = width * CASTLE_LAYOUT.bluffWidthRatio;
+          if ((onLeft && rx < bluffW + 8) || (!onLeft && rx > width - bluffW - 8)) {
+            continue;
           }
         }
 

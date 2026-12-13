@@ -35,6 +35,16 @@ export const HORIZON_TYPES: readonly HorizonType[] = [
   'lighthouse',
   'meadow',
   'village',
+  'shrine',
+  'canyon',
+  'fjord',
+  'savanna',
+  'pier',
+  'viaduct',
+  'observatory',
+  'volcano',
+  'castle',
+  'ruins',
 ];
 
 export const MOOD_OPTIONS: readonly { id: ConcreteMoodPreset; label: string; dot: string }[] = [

@@ -1,17 +1,27 @@
 import type React from 'react';
 import {
+  Bridge,
   Building2,
+  Castle,
   CloudRain,
   Compass,
   Fan,
+  FerrisWheel,
   Flame,
+  FlameKindling,
   Flower2,
   Home,
+  Landmark,
   Moon,
   Mountain,
+  MountainSnow,
+  Origami,
+  Pyramid,
   RefreshCw,
   Snowflake,
   Sun,
+  Telescope,
+  TreeDeciduous,
   Trees,
   Waves,
   Wind,
@@ -59,6 +69,16 @@ const HORIZON_OPTIONS: { id: HorizonType; label: string; icon: React.ReactNode }
   { id: 'lighthouse', label: 'Beacon', icon: <Flame className="w-3.5 h-3.5" /> },
   { id: 'meadow', label: 'Meadow', icon: <Flower2 className="w-3.5 h-3.5" /> },
   { id: 'village', label: 'Village', icon: <Home className="w-3.5 h-3.5" /> },
+  { id: 'shrine', label: 'Shrine', icon: <Origami className="w-3.5 h-3.5" /> },
+  { id: 'canyon', label: 'Canyon', icon: <Pyramid className="w-3.5 h-3.5" /> },
+  { id: 'fjord', label: 'Fjord', icon: <MountainSnow className="w-3.5 h-3.5" /> },
+  { id: 'savanna', label: 'Savanna', icon: <TreeDeciduous className="w-3.5 h-3.5" /> },
+  { id: 'pier', label: 'Pier', icon: <FerrisWheel className="w-3.5 h-3.5" /> },
+  { id: 'viaduct', label: 'Viaduct', icon: <Bridge className="w-3.5 h-3.5" /> },
+  { id: 'observatory', label: 'Domes', icon: <Telescope className="w-3.5 h-3.5" /> },
+  { id: 'volcano', label: 'Volcano', icon: <FlameKindling className="w-3.5 h-3.5" /> },
+  { id: 'castle', label: 'Castle', icon: <Castle className="w-3.5 h-3.5" /> },
+  { id: 'ruins', label: 'Ruins', icon: <Landmark className="w-3.5 h-3.5" /> },
 ];
 
 export function StudioDrawer({
@@ -132,14 +152,14 @@ export function StudioDrawer({
                 <button
                   key={item.id}
                   onClick={() => onSelectHorizon(item.id)}
-                  className={`flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl border text-[10px] font-medium transition ${
+                  className={`min-w-0 flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl border text-[10px] font-medium transition ${
                     active
                       ? 'bg-white/20 border-white/40 text-white'
                       : 'bg-white/5 border-white/10 text-white/65 hover:bg-white/10'
                   }`}
                 >
                   {item.icon}
-                  <span>{item.label}</span>
+                  <span className="max-w-full truncate">{item.label}</span>
                 </button>
               );
             })}
